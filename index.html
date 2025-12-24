@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI,sans-serif;
+  background:black;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  padding-bottom:80px; /* bottom ad height + spacing */
+}
+#fw{position:fixed;inset:0;z-index:1}
+
+/* Bottom Ad */
+#adBanner{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:9999;
+  text-align:center;
+  width:100%;
+  max-width:468px;
+  height:60px;
+}
+
+/* Card content */
+.card{
+  background:rgba(0,0,0,.55);
+  border-radius:22px;
+  padding:18px;
+  width:92%;
+  max-width:420px;
+  text-align:center;
+  z-index:10;
+  box-shadow:0 0 45px rgba(255,0,0,.8);
+}
+
+/* Image & animation */
+.img-box{
+  position:relative;
+  width:100%;
+  border-radius:16px;
+  overflow:hidden;
+}
+.img-box img{
+  width:100%;
+  display:block;
+}
+#imgFx{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+/* Text & input styling */
+h1{margin:10px 0}
+p{font-size:15px}
+select,input,button{
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  padding:11px;
+  border-radius:30px;
+  border:none;
+  margin-top:10px;
+  text-align:center;
+  font-size:15px;
+}
+button{
+  background:#25D366;
+  color:#fff;
+  font-size:16px;
+}
+
+/* Screen shake on tap */
+@keyframes shake{
+0% {transform: translate(0,0);}
+20% {transform: translate(-6px,6px);}
+40% {transform: translate(6px,-6px);}
+60% {transform: translate(-6px,-6px);}
+80% {transform: translate(6px,6px);}
+100% {transform: translate(0,0);}
+}
+.shake{animation: shake 0.3s;}
+</style>
+</head>
+
+<body>
+
+<!-- Canvas for fireworks -->
+<canvas id="fw"></canvas>
+
+<!-- Main card -->
+<div class="card">
+  <div class="img-box">
+    <img src="marryjpg.jpg">
+    <canvas id="imgFx"></canvas>
+  </div>
+
+  <h1 id="title">🎄 Merry Christmas 🎅</h1>
+  <p id="wish">Wishing you joy & happiness ❤️</p>
+
+  <select id="lang" onchange="langChange()">
+    <option value="en">English</option>
+    <option value="bn">বাংলা</option>
+    <option value="hi">हिंदी</option>
+  </select>
+
+  <input id="name" placeholder="Your Name">
+
+  <button onclick="enableSound()">🔊 Enable Fireworks Sound</button>
+  <button onclick="share()">Share on WhatsApp</button>
+  <button onclick="playMusic()">🎵 Play Music</button>
+</div>
+
+<!-- Bottom Ad -->
+<div id="adBanner">
+<script>
+  atOptions = {
+    'key' : '89199a179534c2ce4f8a70c6e7b174ae',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://solicitorvalvemade.com/89199a179534c2ce4f8a70c6e7b174ae/invoke.js"></script>
+</div>
+
+<!-- Sounds -->
+<audio id="boomTap" preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/12/06/audio_3b7c03bb9f.mp3">
+</audio>
+<audio id="boomSuper" preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/12/06/audio_abcdef.mp3">
+</audio>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/12/06/audio_3b7c03bb9f.mp3">
+</audio>
+
+<script>
+// Language & placeholder
+function langChange(){
+  if(lang.value==="bn"){
+    title.innerText="🎄 শুভ বড়দিন 🎅";
+    wish.innerText="আপনার জীবন ভরে উঠুক আনন্দে ❤️";
+    name.placeholder="আপনার নাম";
+  }else if(lang.value==="hi"){
+    title.innerText="🎄 मेरी क्रिसमस 🎅";
+    wish.innerText="आपका जीवन खुशियों से भर जाए ❤️";
+    name.placeholder="आपका नाम";
+  }else{
+    title.innerText="🎄 Merry Christmas 🎅";
+    wish.innerText="Wishing you joy & happiness ❤️";
+    name.placeholder="Your Name";
+  }
+}
+
+// WhatsApp share
+function share(){
+  const n=name.value||"Someone";
+  window.open("https://wa.me/?text="+encodeURIComponent(
+    "🎄 Merry Christmas 🎅\nFrom: "+n+"\n\n"+location.href+"?name="+n
+  ));
+}
+
+// Music
+const bgMusic=document.getElementById("bgMusic");
+function playMusic(){bgMusic.play();}
+
+// Sound enable
+let soundEnabled=false;
+const boomTap=document.getElementById("boomTap");
+const boomSuper=document.getElementById("boomSuper");
+function enableSound(){
+  soundEnabled=true;
+  boomTap.play(); boomTap.pause(); boomTap.currentTime=0;
+  boomSuper.play(); boomSuper.pause(); boomSuper.currentTime=0;
+  alert("🔊 Fireworks sound enabled!");
+}
+
+// Fireworks canvas
+const fw=document.getElementById("fw");
+const ctx=fw.getContext("2d");
+resize(); window.onresize=resize;
+function resize(){fw.width=innerWidth; fw.height=innerHeight;}
+let blasts=[];
+setInterval(()=>{
+  for(let i=0;i<6;i++){
+    blasts.push({x:Math.random()*fw.width, y:Math.random()*fw.height, r:0, c:`hsl(${Math.random()*360},100%,60%)`});
+  }
+},450);
+function animateFW(){
+  ctx.fillStyle="rgba(0,0,0,0.25)";
+  ctx.fillRect(0,0,fw.width,fw.height);
+  blasts.forEach((b,i)=>{
+    b.r+=4;
+    ctx.beginPath();
+    ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+    ctx.strokeStyle=b.c;
+    ctx.lineWidth=3;
+    ctx.stroke();
+    if(b.r>90) blasts.splice(i,1);
+  });
+  requestAnimationFrame(animateFW);
+}
+animateFW();
+
+// Image bursts
+const fx=document.getElementById("imgFx");
+const fctx=fx.getContext("2d");
+resizeFx(); window.addEventListener("resize",resizeFx);
+function resizeFx(){fx.width=fx.offsetWidth; fx.height=fx.offsetHeight;}
+let sparks=[];
+setInterval(()=>{sparks.push({x:Math.random()*fx.width, y:Math.random()*fx.height, r:0, c:`hsl(${Math.random()*360},100%,60%)`});},180);
+function imgAnim(){
+  fctx.clearRect(0,0,fx.width,fx.height);
+  sparks.forEach((s,i)=>{
+    s.r+=3;
+    fctx.beginPath();
+    fctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    fctx.strokeStyle=s.c;
+    fctx.lineWidth=3;
+    fctx.stroke();
+    if(s.r>45) sparks.splice(i,1);
+  });
+  requestAnimationFrame(imgAnim);
+}
+imgAnim();
+
+// Sound helper
+function playSound(sound){
+  if(soundEnabled){
+    sound.currentTime=0;
+    sound.play().catch(e=>{console.log("Sound blocked:", e)});
+  }
+}
+
+// Tap / double tap / long press
+document.body.addEventListener("click", (e)=>{
+  document.body.classList.add("shake");
+  setTimeout(()=>document.body.classList.remove("shake"),300);
+  for(let i=0;i<25;i++){blasts.push({x:e.clientX, y:e.clientY, r:0, c:`hsl(${Math.random()*360},100%,60%)`});}
+  playSound(boomTap);
+});
+document.body.addEventListener("dblclick",(e)=>{
+  for(let i=0;i<50;i++){blasts.push({x:e.clientX, y:e.clientY, r:0, c:`hsl(${Math.random()*360},100%,60%)`});}
+  playSound(boomSuper);
+});
+let pressTimer;
+document.body.addEventListener("mousedown",(e)=>{
+  pressTimer=setInterval(()=>{
+    for(let i=0;i<5;i++){blasts.push({x:e.clientX, y:e.clientY, r:0, c:`hsl(${Math.random()*360},100%,60%)`});}
+    playSound(boomTap);
+  },200);
+});
+document.body.addEventListener("mouseup",()=>{clearInterval(pressTimer);});
+document.body.addEventListener("mouseleave",()=>{clearInterval(pressTimer);});
+</script>
+</body>
+</html>
